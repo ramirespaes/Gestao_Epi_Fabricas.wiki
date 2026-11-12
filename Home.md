@@ -61,10 +61,10 @@ Corrigi cinco asserções `assert.rejects()` sem `await`. No R1, registrei RED e
 
 - [Repositório principal do SafeWork](https://github.com/ramirespaes/Gestao_Epi_Fabricas)
 
-**Situação:** documentação revisada para publicação futura. Esta cópia ainda não foi publicada na Wiki do GitHub.
+**Situação:** documentação revisada e aprovada para publicação na Wiki do GitHub.
 
 
-[Controle de publicação e pendências](Controle-de-Publicacao)
+
 
 
 ### Demonstração funcional de 11/11/2026
