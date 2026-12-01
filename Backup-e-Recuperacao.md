@@ -1,4 +1,6 @@
-# Backup, restauração e recuperação de desastres
+# Arquivo histórico — D-ORF-6, backup e recuperação
+
+**Situação documental em 01/12/2026:** preservo nesta página o histórico técnico do D-ORF-6. Não o apresento como frente ativa do SafeWork. O código e os ensaios locais descritos abaixo não foram convertidos em operação de backup/restauração, homologação em AWS ou proteção de produção.
 
 ## Escopo e estado em 01/12/2026
 
@@ -15,8 +17,8 @@ Desenvolvi o D-ORF-6 para compor cópias consistentes do PostgreSQL e dos arquiv
 
 Para banco e imagens, exijo janela efetiva sem escrita sobre os dados relevantes, verificação da origem antes da cópia, captura do banco antes dos arquivos e manifesto de integridade. Uma divergência deve ser registrada como cópia inconsistente; um hash isolado não demonstra restaurabilidade. A restauração exige banco e diretório novos e autorizados. A operação real de backup, restauração, limpeza e AWS depende de autorização específica. A [documentação operacional versionada](https://github.com/ramirespaes/Gestao_Epi_Fabricas/blob/main/docs/sistema/operacao.md) preserva as condições completas.
 
-## Pendências para validação
+## Condições que não foram comprovadas
 
-Permanecem a ativação controlada do executor, a configuração real de destino e credenciais, a cerimônia de custódia, as decisões de retenção, os objetivos RPO/RTO e os ensaios T2/T3 com evidências de integridade, contagens e tempo de recuperação. A migration 097 trata em código a pendência `PENDENCIA-SEG-TRG04`; sua presença no repositório não prova aplicação em banco persistente. Também não confundo a implantação comum da HML com a homologação operacional do D-ORF-6.
+Não há comprovação nesta Wiki de ativação do executor, configuração operacional de destino e credenciais, cerimônia de custódia, definição de RPO/RTO ou ensaios T2/T3 em AWS. Esses itens pertencem ao projeto histórico e não constituem um plano de trabalho ativo. A migration 097 trata em código a pendência `PENDENCIA-SEG-TRG04`; sua presença no repositório não prova aplicação em banco persistente. A implantação comum da HML tampouco comprova homologação do D-ORF-6.
 
 [Voltar ao índice](Home) · [Pendências técnicas](Pendencias-Tecnicas) · [Evidências](Evidencias-e-Auditoria)

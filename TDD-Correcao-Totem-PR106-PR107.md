@@ -1,5 +1,7 @@
 # TDD — Correção da prévia e das imagens do Totem
 
+> **Registro histórico de 10/11/2026.** As execuções e a validação da prévia pertencem às PRs #106/#107 e ao commit daquele período; não representam um teste novo do Totem na versão atualmente implantada.
+
 **Data:** 10/11/2026  
 **Referência:** PRs [#106](https://github.com/ramirespaes/Gestao_Epi_Fabricas/pull/106) e [#107](https://github.com/ramirespaes/Gestao_Epi_Fabricas/pull/107)  
 **Status:** evidências de testes e correção; ciclo completo de TDD **não comprovado**.

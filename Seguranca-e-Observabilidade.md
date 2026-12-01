@@ -2,7 +2,7 @@
 
 ## Referência documental em 01/12/2026
 
-Mantenho autenticação por sessão opaca e Argon2id, MFA TOTP no Painel Privado, RBAC por ação no servidor e isolamento multiempresa nas operações e vínculos de dados. Uso auditoria para operações sensíveis e preservo controles de cookies, validação de entrada e proteção de dados pessoais conforme o [contrato de segurança](https://github.com/ramirespaes/Gestao_Epi_Fabricas/blob/main/docs/sistema/seguranca.md). A análise E4 do commit `69b73171` registrou **zero issues no SonarCloud**; isso descreve o escopo do scanner naquela análise, não uma garantia de ausência de vulnerabilidades operacionais. A [PR #165](https://github.com/ramirespaes/Gestao_Epi_Fabricas/pull/165) alterou a instrumentação de testes dos scripts `.github`, sem ampliar permissões nem modificar controles de produção segundo a descrição da PR.
+Mantenho autenticação por sessão opaca e Argon2id, MFA TOTP no Painel Privado, RBAC por ação no servidor e isolamento multiempresa nas operações e vínculos de dados. Uso auditoria para operações sensíveis e preservo controles de cookies, validação de entrada e proteção de dados pessoais conforme o [contrato de segurança](https://github.com/ramirespaes/Gestao_Epi_Fabricas/blob/main/docs/sistema/seguranca.md). A [análise oficial de 01/12 do commit `67b86b15`](https://sonarcloud.io/api/project_analyses/search?project=ramirespaes_Gestao_Epi_Fabricas&branch=main&ps=2) registrou **zero issues totais**, zero Security Hotspots e Quality Gate OK em seis condições; isso descreve o escopo do scanner, sem garantir ausência de vulnerabilidades operacionais. A [PR #165](https://github.com/ramirespaes/Gestao_Epi_Fabricas/pull/165) alterou a instrumentação de testes dos scripts `.github`, sem ampliar permissões nem modificar controles de produção segundo a descrição da PR.
 
 Para a HML, a imagem OBS-01 abaixo documenta CPU, memória, disco e `up = 1` no intervalo capturado em 11/11. Não a uso para afirmar configuração de alertas, logs ou estado atual da infraestrutura. Veja [Pendências técnicas](Pendencias-Tecnicas).
 
@@ -16,7 +16,7 @@ Desenvolvi controles de autenticação e autorização para separar o uso do Por
 
 Entre as bibliotecas listadas no backend estão Argon2, Helmet, CORS, Express Rate Limit e Zod. A existência dessas dependências não prova isoladamente que todas as rotas estejam protegidas; por isso, apresentarei testes e exemplos concretos.
 
-## Controles que pretendo comprovar
+## Controles para demonstração operacional
 
 | Controle | Evidência desejada |
 |---|---|
@@ -35,13 +35,13 @@ Conferi os checks vinculados à PR #109 e ao commit `main` `e22e30f7702ced926c50
 | Análise | Resultado | Evidência |
 |---|---|---|
 | SonarCloud da [PR #109](https://github.com/ramirespaes/Gestao_Epi_Fabricas/pull/109) | **Quality Gate passed**; zero novos apontamentos e zero novos hotspots | [Análise da PR](https://sonarcloud.io/dashboard?id=ramirespaes_Gestao_Epi_Fabricas&pullRequest=109) |
-| SonarCloud da `main` | **Quality Gate failed** | [Painel da main](https://sonarcloud.io/dashboard?id=ramirespaes_Gestao_Epi_Fabricas&branch=main) |
+| SonarCloud da `main` no commit `e22e30f7` | **Quality Gate failed naquele período** | [Painel da main, que hoje mostra a análise mais recente](https://sonarcloud.io/dashboard?id=ramirespaes_Gestao_Epi_Fabricas&branch=main) |
 
 Na `main`, a condição que reprovou o gate foi **Security Rating on New Code = C**, quando o requisito era **A**. A análise da `main` considera seu próprio período de referência e pode incluir alterações anteriores à PR #109. Não concluo que a falha tenha sido causada pelas correções R1/R2.
 
-A PR #109 corrigiu cinco chamadas de `assert.rejects()` sem `await`, anteriormente associadas à regra `S8780`. A aprovação da PR não demonstra, isoladamente, que as cinco issues anteriores constem como fechadas no inventário global do SonarCloud. Essa conferência individual permanece pendente.
+A PR #109 corrigiu cinco chamadas de `assert.rejects()` sem `await`, anteriormente associadas à regra `S8780`. A aprovação da PR não demonstrava, isoladamente, o encerramento individual das cinco issues no inventário global. A E4 posterior registrou zero issues no projeto, mas esta Wiki não contém a trilha individual de encerramento. O link do painel da `main` acima é dinâmico e não reproduz a fotografia de 11/11.
 
-Não alterei critérios de segurança nem reduzi exigências do Quality Gate para produzir aprovação artificial. A classificação C precisa ser investigada antes de definir o menor tratamento correto.
+Não alterei critérios de segurança nem reduzi exigências do Quality Gate para produzir aprovação artificial. A classificação C foi um resultado histórico, superado pela E4 identificada nesta página.
 
 ## Observabilidade com Grafana — evidência visual em 11/11/2026
 
@@ -60,7 +60,7 @@ Não publicarei tokens, senhas, chaves AWS, identificadores pessoais de colabora
 ## Pendências registradas em 11/11/2026
 
 - Verificação independente das configurações de alertas e logs, caso sejam necessárias ao escopo acadêmico; a prova de métricas HML está anexada como OBS-01.
-- Identificação dos apontamentos que causam o Quality Gate C na `main` e conferência individual das cinco ocorrências S8780.
+- Identificação, então pendente, dos apontamentos do Quality Gate C e conferência individual das cinco ocorrências S8780; a análise E4 posterior mediu zero issues, sem fornecer aqui a trilha individual.
 - Registro dos resultados de testes de segurança mais relevantes.
 
 ## Correções da CSP e do iframe do Totem — 10/11/2026

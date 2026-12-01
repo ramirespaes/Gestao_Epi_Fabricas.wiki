@@ -2,13 +2,22 @@
 
 ## Estado documental em 01/12/2026
 
-Na `main` após a [PR #165](https://github.com/ramirespaes/Gestao_Epi_Fabricas/pull/165), mantenho três interfaces: **Portal do Cliente**, **Painel Privado** e **Totem**, este último com fluxo próprio de atendimento e prévia controlada. Elas consomem a API Node.js 22/Express 5; no servidor, separei controladores HTTP, serviços de negócio e repositórios SQL. PostgreSQL 16 persiste os dados. As regras de autorização e o isolamento por empresa são aplicados no backend. Em homologação, Nginx serve as interfaces e encaminha chamadas da API. O diagrama histórico abaixo representa Portal e Painel; acrescento o Totem a esta descrição sem inferir que todas as três interfaces tenham o mesmo caminho de publicação.
+Na `main` após a [PR #165](https://github.com/ramirespaes/Gestao_Epi_Fabricas/pull/165), mantenho três interfaces: **Portal do Cliente**, **Painel Privado** e **Totem**, este último com fluxo próprio de atendimento e prévia controlada. Elas consomem a API Node.js 22/Express 5; no servidor, separei controladores HTTP, serviços de negócio e repositórios SQL. PostgreSQL 16 persiste os dados. As regras de autorização e o isolamento por empresa são aplicados no backend. O diagrama abaixo representa as três interfaces sem afirmar que compartilham o mesmo caminho de publicação na HML.
 
 Os fluxos cobrem colaboradores e GHE, catálogo e estoque de EPIs por lote, solicitações, decisão da Segurança do Trabalho, entregas, ficha de recebimento, relatórios e auditoria. Para o desenho técnico versionado, consulte [o contrato de arquitetura](https://github.com/ramirespaes/Gestao_Epi_Fabricas/blob/main/docs/sistema/arquitetura.md) e [os casos de uso desta Wiki](Casos-de-Uso-e-Fluxos). A descrição do código não equivale à comprovação de cada fluxo na versão atualmente implantada.
 
 ## Organização
 
-Organizei o SafeWork com interfaces web, API Node.js/Express e persistência PostgreSQL. As regras de negócio e as autorizações ficam no backend. Os diagramas abaixo mostram a arquitetura em níveis progressivos. Os nomes dos componentes são descritivos; a correspondência com todos os diretórios e módulos da `main` ainda precisa de revisão final.
+Organizei o SafeWork com interfaces web, API Node.js/Express e persistência PostgreSQL. As regras de negócio e as autorizações ficam no backend. Conferi os componentes principais contra a árvore da `main`:
+
+| Componente lógico | Implementação versionada |
+|---|---|
+| Portal, Painel e Totem | [`frontend/portal/`](https://github.com/ramirespaes/Gestao_Epi_Fabricas/tree/main/frontend/portal), [`frontend/painel-privado/`](https://github.com/ramirespaes/Gestao_Epi_Fabricas/tree/main/frontend/painel-privado) e [`frontend/totem/`](https://github.com/ramirespaes/Gestao_Epi_Fabricas/tree/main/frontend/totem), com código compartilhado do frontend. |
+| API e regras operacionais | [`backend/src/routes/`](https://github.com/ramirespaes/Gestao_Epi_Fabricas/tree/main/backend/src/routes), `controllers/` e `services/`. |
+| Dados e evolução do esquema | `backend/src/repositories/` e [`backend/migrations/`](https://github.com/ramirespaes/Gestao_Epi_Fabricas/tree/main/backend/migrations). |
+| Integração e análise | [CI](https://github.com/ramirespaes/Gestao_Epi_Fabricas/blob/main/.github/workflows/ci.yml) e [SonarCloud](https://github.com/ramirespaes/Gestao_Epi_Fabricas/blob/main/.github/workflows/sonarcloud.yml) em workflows separados. |
+
+Os diagramas abaixo mostram a arquitetura em níveis progressivos. O mapeamento de código não comprova a topologia efetivamente servida na HML.
 
 ## Nível 1 — Contexto do sistema
 
@@ -29,13 +38,15 @@ flowchart TB
   US[Usuários autorizados] -->|HTTPS| NG[Nginx — entrada HML]
   NG --> PO[Portal do Cliente — HTML/CSS/JS]
   NG --> PA[Painel Privado — HTML/CSS/JS]
+  NG --> TO[Totem — HTML/CSS/JS]
   NG --> API[API — Node.js/Express]
   PO -->|HTTPS / API| NG
   PA -->|HTTPS / API| NG
+  TO -->|HTTPS / API| NG
   API -->|SQL| PG[(PostgreSQL 16)]
 ```
 
-O ambiente de homologação usa Nginx para acesso ao Portal, ao Painel e à API. PostgreSQL mantém os dados do sistema. O desenho é simplificado: não afirma que cada chamada utilize um caminho ou host específico.
+O ambiente de homologação documentado usa Nginx para as interfaces e a API. PostgreSQL mantém os dados do sistema. O desenho é simplificado: não afirma que cada chamada utilize um caminho ou host específico, nem comprova a publicação atual dos três frontends.
 
 ## Nível 3 — Componentes lógicos da API
 
@@ -65,8 +76,8 @@ Essa revisão é **documental**, não validação exaustiva de arquivos, rotas e
 
 ## Conferências antes da apresentação
 
-- Relacionar os componentes desenhados aos arquivos reais da `main`.
 - Conferir caminhos efetivos de acesso entre Portal, Painel, proxy e API na HML.
+- Confirmar a versão publicada de cada interface, do backend e das migrations aplicadas.
 - Exportar os diagramas para o pôster ou apresentação, se necessário.
 
 

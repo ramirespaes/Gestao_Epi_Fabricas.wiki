@@ -1,8 +1,67 @@
 # Testes, TDD e cobertura
 
+## Referência oficial mais recente — `main` de 01/12/2026
+
+Conferi o [CI `46666083296`](https://github.com/ramirespaes/Gestao_Epi_Fabricas/actions/runs/46666083296) e o [workflow SonarCloud `46670561252`](https://github.com/ramirespaes/Gestao_Epi_Fabricas/actions/runs/46670561252) do commit [`67b86b15ec0ecc045125957086a8295b2e67e74c`](https://github.com/ramirespaes/Gestao_Epi_Fabricas/commit/67b86b15ec0ecc045125957086a8295b2e67e74c). A [análise oficial `fd233580-30b3-450c-8d1a-0550e8a7b1dd`](https://sonarcloud.io/api/project_analyses/search?project=ramirespaes_Gestao_Epi_Fabricas&branch=main&ps=2), executada em **01/12/2026 às 11h43min33s (Brasília; 14h43min33s UTC)**, identifica esse mesmo SHA. O [Quality Gate](https://sonarcloud.io/api/qualitygates/project_status?analysisId=fd233580-30b3-450c-8d1a-0550e8a7b1dd) passou nas seis condições; a [consulta de issues não resolvidas](https://sonarcloud.io/api/issues/search?componentKeys=ramirespaes_Gestao_Epi_Fabricas&branch=main&resolved=false&ps=1) retornou **zero issues totais**. Registro as métricas oficiais de cobertura e duplicação abaixo, distinguindo-as dos resultados do CI e da E4 histórica.
+
+### Cobertura consolidada, com fonte e escopo
+
+| Escopo solicitado | Resultado oficial mais recente que consegui conferir | Fonte, data e commit | Limite |
+|---|---:|---|---|
+| Projeto inteiro | **97,4% de linhas**; 123.316 linhas a cobrir, 3.210 descobertas | [Medidas oficiais](https://sonarcloud.io/api/measures/component?component=ramirespaes_Gestao_Epi_Fabricas&metricKeys=coverage,line_coverage,lines_to_cover,uncovered_lines,new_coverage,new_line_coverage,new_lines_to_cover,new_uncovered_lines,duplicated_lines_density,new_duplicated_lines_density,bugs,vulnerabilities,code_smells,security_hotspots,alert_status), 01/12, `67b86b15` | Cobertura geral da análise atual; 97,2% pertence à E4 anterior. |
+| Backend | **98,3% de linhas**; 85.471 a cobrir, 1.443 descobertas | [Medidas por pasta](https://sonarcloud.io/api/measures/component_tree?component=ramirespaes_Gestao_Epi_Fabricas&metricKeys=coverage,line_coverage,lines_to_cover,uncovered_lines&qualifiers=DIR&strategy=children&ps=100), 01/12, `67b86b15` | O CI unitário mede 86,82% com denominador diferente. |
+| Frontend | **95,3% de linhas**; 30.815 a cobrir, 1.463 descobertas | Medidas por pasta, 01/12, `67b86b15` | O CI frontend mede 92,68% com outro escopo. |
+| `deploy/hml` | **95,2% de linhas**; 6.327 a cobrir, 304 descobertas | Medidas por pasta, 01/12, `67b86b15` | O CI da suíte HML mede 95,68% de linhas, 91,71% de branches e 94,71% de funções; são denominadores distintos. |
+| Pasta `.github` | **100,0% de linhas**; 703 a cobrir, zero descobertas | Medidas por pasta e [PR #165](https://github.com/ramirespaes/Gestao_Epi_Fabricas/pull/165), 01/12, `67b86b15` | Os 703/703 locais da PR eram evidência focal anterior; a medição por pasta agora também é oficial. |
+| Código novo | **97,6% de linhas**; 5.559 a cobrir, 132 descobertas | Medidas oficiais e [Quality Gate](https://sonarcloud.io/api/qualitygates/project_status?analysisId=fd233580-30b3-450c-8d1a-0550e8a7b1dd), 01/12, `67b86b15` | É `new_coverage`, não a cobertura geral. |
+
+O pipeline importa quatro artefatos LCOV e normaliza **linhas** para o SonarCloud; não consolida branches nem funções entre suítes. Por isso, mantenho as métricas de branches e funções somente nas saídas próprias do GitHub Actions. Os percentuais “all files” do Node.js e os percentuais do SonarCloud têm escopos e denominadores distintos e não formam uma série comparável por subtração direta.
+
+### Testes automatizados e cobertura do CI atual
+
+No [CI `46666083296`](https://github.com/ramirespaes/Gestao_Epi_Fabricas/actions/runs/46666083296), os dois jobs terminaram com sucesso e os quatro artefatos `cobertura-*` foram publicados. Li nos logs oficiais das suítes **19.539 testes contabilizados**, **19.376 aprovados**, **zero falhas**, **9 ignorados** e **154 TODO**:
+
+| Suíte do commit `67b86b15` | Total | Aprovados | Ignorados | TODO | Linhas | Branches | Funções |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Backend unitário | 8.521 | 8.392 | 0 | 129 | 86,82% | 92,10% | 83,09% |
+| Frontend | 4.451 | 4.423 | 7 | 21 | 92,68% | 85,11% | 85,79% |
+| Scripts de HML com cobertura | 1.336 | 1.335 | 1 | 0 | 95,68% | 91,71% | 94,71% |
+| Integração PostgreSQL 16 efêmero | 5.231 | 5.226 | 1 | 4 | 85,45% | 80,60% | 82,39% |
+
+Os resultados são das saídas `all files` de cada suíte e não do painel SonarCloud. O gate de **75% de linhas** incide sobre o backend unitário; o frontend publica cobertura no CI sem gate próprio de 25%.
+
+### Evolução histórica da cobertura e da qualidade
+
+| Data e commit | Cobertura comprovada naquele marco | Issues e Quality Gate | Duplicação |
+|---|---|---|---|
+| 10–11/11, [`fd4b5b7`](https://github.com/ramirespaes/Gestao_Epi_Fabricas/commit/fd4b5b72e30c249f129169aede3a09da194f8c77) e [`e22e30f7`](https://github.com/ramirespaes/Gestao_Epi_Fabricas/commit/e22e30f7702ced926c50b60ca3f65a20c4275e51) | Backend **86,47% de linhas** no CI; frontend **83,07%** em auditoria isolada de 10/11 | PR #109 aprovada; análise da `main` de 11/11 reprovada por Security Rating C no código novo | Não comparável nesta página |
+| 26/11, [`1a4192b`](https://github.com/ramirespaes/Gestao_Epi_Fabricas/commit/1a4192b45fb38313d519b3c355046992ddc8a95c) | Cobertura ainda não importada à análise referida | **1.124 issues** | **4,1% geral** |
+| 26–27/11, [`3fd43d9`](https://github.com/ramirespaes/Gestao_Epi_Fabricas/commit/3fd43d9) | Cobertura não comprovada nesse marco | **804 issues**; Quality Gate `ERROR` por duas vulnerabilidades no código novo | Não informada nesse marco |
+| 30/11, [`cbd079a`](https://github.com/ramirespaes/Gestao_Epi_Fabricas/commit/cbd079a) | Cobertura ainda não importada | **Zero issues totais**; Quality Gate OK em cinco condições | **3,9% geral** |
+| 30/11, E4 [`69b73171`](https://github.com/ramirespaes/Gestao_Epi_Fabricas/commit/69b73171ab8c7928b683638323c44f172127679b) | **97,2% geral**, **98,3% backend**, **94,9% frontend** e **96,0% código novo** no SonarCloud | **Zero issues totais**, zero hotspots; Quality Gate OK em seis condições | **3,9% geral**, **0,0% no código novo** |
+| 01/12, [`67b86b15`](https://github.com/ramirespaes/Gestao_Epi_Fabricas/commit/67b86b15ec0ecc045125957086a8295b2e67e74c) | **97,4% geral**, **98,3% backend**, **95,3% frontend**, **95,2% `deploy/hml`**, **100% `.github`**, **97,6% código novo** | **Zero issues totais**, zero hotspots; Quality Gate OK em seis condições | **3,9% geral**, **0,0% no código novo** |
+
+Os números de 1.124 e 804 issues são fotografias de análises diferentes; não atribuo toda a redução a uma PR isolada. A meta de duplicação geral **≤ 2%** permanece distinta do resultado oficial atual de **3,9%**. A [cronologia detalhada](Evolucao-SonarCloud-e-CI-2026) preserva PRs, condições e limites.
+
+### Evidência visual real
+
+A captura real fornecida do [CI `46666083296`](https://github.com/ramirespaes/Gestao_Epi_Fabricas/actions/runs/46666083296) foi feita em 01/12/2026 às 13h53 (horário indicado no nome do arquivo). A imagem mostra a `main` no commit abreviado `67b86b1`, a execução **Success**, os dois jobs aprovados e o contador de **quatro artefatos**. Apenas três nomes de artefatos aparecem no enquadramento; a lista completa foi conferida no registro do workflow. Na versão pública, um recorte removeu os **76 pixels superiores** que continham favoritos pessoais do navegador; todos os pixels técnicos remanescentes são idênticos aos da conversão do HEIC original, preservado como evidência. SHA-256 do HEIC original: `96a8c346f3757e61c20505e2d4e6fee5f6120c047f2c0a8e8e24422cd8b8c4aa`.
+
+![Captura real do GitHub Actions: CI da PR 165 na main, dois jobs aprovados e quatro artefatos indicados](imagens/CI-2026-12-01-PR165-67b86b15.png)
+
+As três imagens seguintes são capturas reais do SonarCloud fornecidas em HEIC em 01/12/2026. A primeira mostra Quality Gate aprovado, **97,4% de cobertura geral**, **3,9% de duplicação geral** e **zero issues totais**; a segunda mostra as avaliações A e os totais zero de confiabilidade e manutenibilidade; a terceira mostra a branch `main` e a cobertura geral, por pasta e do código novo. A API oficial vincula esses resultados à análise e ao SHA indicados acima. Nas versões públicas, somente a faixa superior de 76 pixels que continha favoritos pessoais foi recortada; os pixels técnicos remanescentes são idênticos aos originais.
+
+![SonarCloud da main: Quality Gate aprovado, cobertura geral 97,4%, duplicação geral 3,9% e zero issues](imagens/SONAR-2026-12-01-67b86b15-visao-geral.png)
+
+![SonarCloud da main: avaliações de qualidade e zero issues de confiabilidade e manutenibilidade](imagens/SONAR-2026-12-01-67b86b15-qualidade.png)
+
+![SonarCloud da main: cobertura geral, backend, frontend, deploy/hml, .github e código novo](imagens/SONAR-2026-12-01-67b86b15-cobertura-por-pasta.png)
+
+A captura detalhada das **seis condições individuais** do Quality Gate e a tela completa dos quatro artefatos do CI permanecem pendentes como evidências visuais complementares. Os valores e o estado do gate foram conferidos nas [respostas oficiais da API](Evidencias-e-Auditoria); não uso imagem simulada.
+
 ## Complemento após a PR #165 — 01/12/2026
 
-Corrigi a instrumentação dos subprocessos dos testes de seis scripts `.github` na [PR #165](https://github.com/ramirespaes/Gestao_Epi_Fabricas/pull/165), integrada à `main` no commit [`67b86b15`](https://github.com/ramirespaes/Gestao_Epi_Fabricas/commit/67b86b15ec0ecc045125957086a8295b2e67e74c). Registrei **107 testes locais aprovados** e **100% de cobertura focal local (703/703 linhas)**. Na descrição da PR, a validação oficial permanecia pendente; posteriormente, o responsável confirmou no painel SonarCloud **100% de cobertura da pasta `.github`**. Distingo essa confirmação da cobertura geral de 97,2% da E4, medida no commit anterior. Os históricos de TDD desta página descrevem episódios demonstrados, sem atribuir retrospectivamente o método a todo o projeto.
+Corrigi a instrumentação dos subprocessos dos testes de seis scripts `.github` na [PR #165](https://github.com/ramirespaes/Gestao_Epi_Fabricas/pull/165), integrada à `main` no commit [`67b86b15`](https://github.com/ramirespaes/Gestao_Epi_Fabricas/commit/67b86b15ec0ecc045125957086a8295b2e67e74c). Registrei **107 testes locais aprovados** e **100% de cobertura focal local (703/703 linhas)**. Na descrição da PR, a validação oficial permanecia pendente; a análise oficial posterior confirmou **100% de cobertura de linhas da pasta `.github` (703/703)**. Distingo esse resultado da cobertura geral atual de 97,4% e da E4 anterior de 97,2%. Os históricos de TDD desta página descrevem episódios demonstrados, sem atribuir retrospectivamente o método a todo o projeto.
 
 ## Atualização do CI — 30/11/2026
 
@@ -22,7 +81,7 @@ O backend registrou **86,47% de linhas, 92,07% de branches e 82,91% de funções
 
 O percentual de **83,07% no frontend** provém de auditoria instrumentada separada de 10/11, conferida diretamente em `summary.json` do ZIP fornecido. Não há medição equivalente do frontend publicada pelo CI para o merge da PR #109.
 
-As reproduções RED, GREEN e REFACTOR de R2, seguidas pelo CI aprovado, estão registradas em [TDD — Correções R1/R2](TDD-Correcoes-R1-R2-D-ORF-6). O caso do Totem é uma correção com teste de regressão, mas não foi apresentado como TDD completo.
+As reproduções RED, GREEN e REFACTOR de R2, seguidas pelo CI aprovado, estão preservadas no [arquivo histórico de TDD do D-ORF-6](TDD-Correcoes-R1-R2-D-ORF-6); não descrevem uma frente ativa. O caso do Totem é uma correção com teste de regressão, mas não foi apresentado como TDD completo.
 
 ## Objetivo acadêmico
 

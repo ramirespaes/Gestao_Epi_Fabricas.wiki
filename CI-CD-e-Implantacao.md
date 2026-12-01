@@ -1,8 +1,12 @@
 # Integração contínua, entrega contínua e implantação
 
+## Execuções do commit `67b86b15` — 01/12/2026
+
+Conferi no GitHub o [CI #46666083296](https://github.com/ramirespaes/Gestao_Epi_Fabricas/actions/runs/46666083296), com os dois jobs aprovados e quatro artefatos `cobertura-*`, e o [workflow SonarCloud #46670561252](https://github.com/ramirespaes/Gestao_Epi_Fabricas/actions/runs/46670561252), com o job de análise aprovado. Uma [captura real do CI](imagens/CI-2026-12-01-PR165-67b86b15.png), com a faixa de favoritos pessoais recortada, mostra os dois jobs, o contador de quatro artefatos e o SHA abreviado; a lista completa de nomes veio do registro do workflow. As [capturas reais do SonarCloud](Testes-e-Cobertura) documentam a análise atual. No [workflow HML #46670561293](https://github.com/ramirespaes/Gestao_Epi_Fabricas/actions/runs/46670561293), os jobs de validação, geração de pacotes e preparo do backend passaram, mas o job **“Publicar frontend aprovado e aguardar verificações” ficou `skipped`**. Portanto, essa execução não comprova nova publicação do frontend ou do backend em AWS.
+
 ## Referência após a PR #165 — 01/12/2026
 
-Integrei à `main` pela [PR #165](https://github.com/ramirespaes/Gestao_Epi_Fabricas/pull/165) a correção de coleta da cobertura dos scripts `.github` em subprocessos. Na PR, os **107 testes locais** e as **703/703 linhas focais** passaram; o responsável confirmou posteriormente **100% da pasta `.github` no painel SonarCloud**. O CI publica os quatro LCOV e o workflow separado importa a cobertura automaticamente, sujeito às guardas de integridade descritas em [Evolução do SonarCloud e do CI](Evolucao-SonarCloud-e-CI-2026). Não atribuo à PR #165 uma implantação em AWS ou uma nova medição geral de cobertura.
+Integrei à `main` pela [PR #165](https://github.com/ramirespaes/Gestao_Epi_Fabricas/pull/165) a correção de coleta da cobertura dos scripts `.github` em subprocessos. Na PR, os **107 testes locais** e as **703/703 linhas focais** passaram; a análise oficial posterior confirmou **100% de cobertura de linhas da pasta `.github`** e **97,4% no projeto inteiro**. O CI publica os quatro LCOV e o workflow separado importa a cobertura automaticamente, sujeito às guardas de integridade descritas em [Evolução do SonarCloud e do CI](Evolucao-SonarCloud-e-CI-2026). Não atribuo à PR #165 uma implantação em AWS.
 
 ## Atualização do CI — 30/11/2026
 

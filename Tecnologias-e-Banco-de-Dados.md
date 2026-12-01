@@ -2,7 +2,7 @@
 
 ## Estado documental em 01/12/2026
 
-Mantenho Node.js 22, Express 5, frontend em HTML/CSS/JavaScript e PostgreSQL 16. Uso migrations SQL versionadas em [`backend/migrations/`](https://github.com/ramirespaes/Gestao_Epi_Fabricas/tree/main/backend/migrations), com checksums no CI. Para testar integração e migrations, utilizo PostgreSQL real em instância efêmera no GitHub Actions, schema temporário exclusivo e `search_path` restrito; o teste não aplica migrations no schema `public` de um banco persistente. As migrations históricas permanecem imutáveis. A existência de uma migration no Git demonstra versionamento, mas não sua aplicação em homologação ou produção.
+Mantenho Node.js 22 no CI (mínimo declarado: 22), Express 5, frontend em HTML/CSS/JavaScript e PostgreSQL 16 no CI. Uso migrations SQL versionadas em [`backend/migrations/`](https://github.com/ramirespaes/Gestao_Epi_Fabricas/tree/main/backend/migrations), com checksums no CI; a última versão na árvore examinada é a **097**. Para testar integração e migrations, utilizo PostgreSQL real em instância efêmera no GitHub Actions, schema temporário exclusivo e `search_path` restrito; o teste não aplica migrations no schema `public` de um banco persistente. As migrations históricas permanecem imutáveis. A existência da 097 no Git demonstra versionamento, mas não sua aplicação em homologação ou produção.
 
 No modelo multiempresa, associo as operações ao contexto da empresa e preservo vínculos e restrições que impedem cruzamento de dados entre empresas. A autorização por papéis e ações é avaliada no servidor. O contrato técnico de [testes, PostgreSQL e migrations](https://github.com/ramirespaes/Gestao_Epi_Fabricas/blob/main/docs/sistema/testes-e-postgresql.md) e o de [segurança](https://github.com/ramirespaes/Gestao_Epi_Fabricas/blob/main/docs/sistema/seguranca.md) detalham as garantias e os limites.
 
@@ -22,7 +22,7 @@ No modelo multiempresa, associo as operações ao contexto da empresa e preservo
 
 ## Organização do sistema
 
-Mantenho frontend e backend em estruturas separadas. No backend, a documentação registra módulos ligados a autorização, solicitações, entregas, fichas e acesso a dados. A documentação operacional distingue o Portal do Cliente, o Painel Privado e a API.
+Mantenho frontend e backend em estruturas separadas. No backend, a documentação registra módulos ligados a autorização, solicitações, entregas, fichas e acesso a dados. A documentação operacional distingue Portal do Cliente, Painel Privado, Totem e API. A presença dos SDKs AWS no manifesto de dependências não demonstra ativação do D-ORF-6 nem uso de backup em AWS.
 
 ## Modelo de dados — visão conceitual
 
@@ -48,7 +48,7 @@ A documentação do repositório descreve entrega com confirmação, rastreabili
 
 - Consolidar a lista de migrations aplicadas no ambiente de demonstração.
 - Extrair um modelo relacional conferido diretamente no esquema PostgreSQL.
-- Registrar a arquitetura do frontend e sua estratégia de distribuição estática.
+- Conferir a distribuição efetiva de Portal, Painel e Totem no ambiente da apresentação; o código e os pacotes de publicação não comprovam, sozinhos, o que está servido na HML.
 
 
 ---

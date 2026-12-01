@@ -1,5 +1,7 @@
 # Execução e demonstração acadêmica
 
+**Leitura em 01/12/2026:** o roteiro é uma proposta de apresentação. As execuções e capturas de 10–11/11 abaixo permanecem como histórico; para os checks do commit `67b86b15`, consulte [Evidências e Auditoria](Evidencias-e-Auditoria). Não interpreto o Quality Gate reprovado de 11/11 como estado atual da `main`.
+
 ## Objetivo da apresentação
 
 Vou demonstrar que o SafeWork é uma aplicação web funcional, com código-fonte versionado, arquitetura definida, persistência relacional, três fluxos operacionais, testes e processo de implantação controlado.
@@ -19,24 +21,26 @@ Os endereços representam o ambiente HML informado no projeto; **devo confirmar 
 3. Demonstro a **solicitação de EPI**, até a confirmação do pedido.
 4. Demonstro a **análise e decisão pela SST**, incluindo o novo estado do pedido.
 5. Demonstro a **entrega e o registro na ficha**, incluindo o efeito operacional pertinente.
-6. Apresento os outros processos completos selecionados, se a banca exigir três fluxos independentes.
+6. Apresento os três processos independentes exigidos para a demonstração, com seus resultados e limites.
 7. Mostro o histórico da ficha e o controle de acesso entre perfis.
 8. Explico a arquitetura por meio dos diagramas C4.
-9. Apresento Git, commits, CI, CD, cobertura, SonarQube/SonarCloud e Grafana com evidências atuais.
+9. Apresento Git, commits, CI, CD, cobertura, SonarCloud e Grafana com evidências identificadas por data e versão.
 
 ## Checklist pré-apresentação
 
 - [ ] Portal, Painel e API respondem na HML.
 - [ ] Contas fictícias e dados demonstrativos estão preparados.
 - [ ] Três fluxos operam de ponta a ponta e têm prints sanitizados.
-- [ ] Diagrama C4 está revisado contra a estrutura real do código.
-- [x] Cobertura backend ≥75% registrada no CI #42824803852 (commit `fd4b5b7`).
-- [x] Cobertura frontend ≥25% registrada no ZIP da auditoria isolada de 10/11/2026.
-- [ ] Cobertura frontend: confirmar se o professor aceita a auditoria isolada de 10/11 como evidência da versão apresentada.
-- [x] CI e CD têm execuções recentes identificadas por commit: CI #43054244942 e CD #43057796912.
-- [x] SonarCloud tem resultado atual interpretado: PR #109 aprovada e `main` reprovada por Security Rating C.
-- [x] Grafana mostra indicadores recentes da infraestrutura HML na captura OBS-01, coletada em 11/11/2026. Não equivale a prova de alertas/logs.
-- [ ] Wiki publicada e links navegáveis.
+- [x] Componentes lógicos dos diagramas C4 foram relacionados aos diretórios da `main`; topologia e versões efetivamente servidas na HML ainda exigem conferência.
+- [x] A E4 do SonarCloud no commit `69b73171` registrou cobertura de backend 98,3% e frontend 94,9%, acima dos limiares acadêmicos de 75% e 25% no escopo analisado.
+- [x] Anexei [capturas reais das medidas do SHA `67b86b15`](Testes-e-Cobertura); a auditoria isolada de 10/11 fica como histórico metodológico. A escolha da versão a demonstrar operacionalmente permanece uma etapa distinta.
+- [x] O CI da `main` no commit `67b86b15` passou no [run #46666083296](https://github.com/ramirespaes/Gestao_Epi_Fabricas/actions/runs/46666083296); a análise SonarCloud concluiu o [run #46670561252](https://github.com/ramirespaes/Gestao_Epi_Fabricas/actions/runs/46670561252) com sucesso.
+- [x] Anexei uma [captura real do CI](Testes-e-Cobertura), com os dois jobs aprovados e o contador de quatro artefatos; ela não mostra todas as métricas SonarCloud.
+- [x] Anexei [capturas reais do SonarCloud](Testes-e-Cobertura) com gate aprovado, zero issues e cobertura de 100% da pasta `.github` no mesmo SHA.
+- [ ] Obter captura complementar das seis condições individuais do Quality Gate, se a apresentação exigir sua exibição visual; a [API oficial](Evidencias-e-Auditoria) já registra o resultado.
+- [x] A Wiki-base foi publicada no commit `68ab8492`; os links internos desta revisão foram conferidos no pacote preparado.
+- [ ] Demonstrar os três fluxos na versão escolhida e confirmar a disponibilidade atual da HML.
+- [ ] Obter captura atual do Grafana se for necessário comprovar observabilidade da versão apresentada. OBS-01 é de 11/11 e não prova alertas/logs.
 
 ## Entregáveis
 
@@ -57,9 +61,9 @@ Após a integração das PRs [#106](https://github.com/ramirespaes/Gestao_Epi_Fa
 
 Essa verificação não equivale a uma nova prova completa do processo de solicitação de EPI até a entrega. A evidência se restringe às duas funcionalidades corrigidas e ao deploy de homologação.
 
-## Registros mais recentes — 11/11/2026
+## Registro histórico — 11/11/2026
 
-Conferi a [PR #109](https://github.com/ramirespaes/Gestao_Epi_Fabricas/pull/109), a [CI da main](https://github.com/ramirespaes/Gestao_Epi_Fabricas/actions/runs/43054244942) e o [CD HML](https://github.com/ramirespaes/Gestao_Epi_Fabricas/actions/runs/43057796912) no commit `e22e30f7702ced926c50b60ca3f65a20c4275e51`. A validação de navegador e a existência de três fluxos independentes comprovados são verificações distintas e permanecem para a demonstração. O SonarCloud da PR foi aprovado, mas o Quality Gate da main permanece reprovado.
+Conferi a [PR #109](https://github.com/ramirespaes/Gestao_Epi_Fabricas/pull/109), a [CI da main](https://github.com/ramirespaes/Gestao_Epi_Fabricas/actions/runs/43054244942) e o [CD HML](https://github.com/ramirespaes/Gestao_Epi_Fabricas/actions/runs/43057796912) no commit `e22e30f7702ced926c50b60ca3f65a20c4275e51`. Naquele SHA, o SonarCloud da PR passou, enquanto o Quality Gate da `main` falhou. Esse resultado foi superado pelas análises posteriores datadas em [Evolução do SonarCloud e do CI](Evolucao-SonarCloud-e-CI-2026). A demonstração de navegador da versão agora escolhida continua uma verificação distinta.
 
 
 ---

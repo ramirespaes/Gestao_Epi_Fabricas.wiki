@@ -1,5 +1,7 @@
 # SafeWork — Evidência do ciclo TDD: RED → GREEN → REFACTOR
 
+> **Registro histórico.** O ciclo R2 citado nesta página pertence aos testes do D-ORF-6 em 11/11/2026. Sua documentação permanece acessível, mas a frente não está ativa.
+
 **Projeto:** SafeWork — Gestão de Equipamentos de Proteção Individual  
 **Repositório:** [ramirespaes/Gestao_Epi_Fabricas](https://github.com/ramirespaes/Gestao_Epi_Fabricas)  
 **Data da auditoria documental:** 10/11/2026  
@@ -68,7 +70,7 @@ A documentação histórica não deve ser completada com execuções fictícias.
 1. **RED:** criar apenas o teste novo, executá-lo e preservar log, comando, data, identificador da versão e motivo da falha.
 2. **GREEN:** implementar a menor alteração necessária, executar o mesmo teste e preservar o resultado aprovado.
 3. **REFACTOR:** melhorar internamente o trecho implementado, sem alterar os resultados funcionais, e executar novamente a suíte, preservando as evidências.
-4. **Rastreabilidade:** guardar os três diffs, resultados de execução e referências de versão. A inclusão em GitHub dependerá de autorização separada; as operações Git de escrita serão realizadas exclusivamente pelo responsável do projeto.
+4. **Rastreabilidade:** guardar os três diffs, resultados de execução e referências de versão. A inclusão em GitHub dependerá de minha autorização separada; realizarei pessoalmente as operações Git de escrita.
 
 Não alterarei produção, homologação ou banco persistente para produzir essa demonstração. A validação do caso escolhido deverá ocorrer em área de trabalho e banco de testes apropriados.
 
@@ -76,7 +78,7 @@ Não alterarei produção, homologação ou banco persistente para produzir essa
 
 > Na evolução do SafeWork, registrei o uso declarado de TDD em pull requests do projeto e incorporei testes automatizados ao desenvolvimento. A PR #59 documenta explicitamente testes RED/GREEN no módulo de heartbeat do Totem, e o repositório preserva os arquivos de teste e a implementação correspondente. A auditoria documental ainda não localizou registros independentes que comprovem toda a sequência histórica RED → GREEN → REFACTOR. Por isso, apresento os elementos encontrados com suas limitações e apresento o ciclo posterior R2 documentado e validado na PR #109.
 
-**Situação da investigação histórica:** PRs anteriores não demonstram sozinhas a sequência completa. O ciclo posterior de R2 tem relatório RED, GREEN e REFACTOR e CI Linux aprovado na PR #109. Preparei a documentação para publicação na Wiki; o envio ao GitHub permanece pendente.
+**Situação da investigação histórica em 11/11:** PRs anteriores não demonstravam sozinhas a sequência completa. O ciclo posterior de R2 tinha relatório RED, GREEN e REFACTOR e CI Linux aprovado na PR #109. A menção original ao envio pendente correspondia à preparação daquele período; a Wiki foi publicada depois.
 
 ## Caso executado em 11/11/2026
 

@@ -2,9 +2,11 @@
 
 ## Referência atual — 01/12/2026
 
-Esta Wiki reúne o histórico publicado até o commit `0f800f8` da própria Wiki e a atualização documental baseada na `main` do repositório, após a integração da [PR #165](https://github.com/ramirespaes/Gestao_Epi_Fabricas/pull/165) no commit [`67b86b15`](https://github.com/ramirespaes/Gestao_Epi_Fabricas/commit/67b86b15ec0ecc045125957086a8295b2e67e74c). Na análise oficial E4 do commit anterior [`69b73171`](https://github.com/ramirespaes/Gestao_Epi_Fabricas/commit/69b73171ab8c7928b683638323c44f172127679b), confirmei **zero issues** e cobertura geral de **97,2%** no SonarCloud. Após a PR #165, o responsável confirmou no painel **100% de cobertura da pasta `.github`**; registro esse dado com sua fonte e escopo, sem convertê-lo em nova cobertura geral. Veja [Evolução do SonarCloud e do CI](Evolucao-SonarCloud-e-CI-2026).
+Parto da Wiki publicada no commit `68ab8492`, que preservou as páginas anteriores e documentou a `main` após a [PR #165](https://github.com/ramirespaes/Gestao_Epi_Fabricas/pull/165) no commit [`67b86b15`](https://github.com/ramirespaes/Gestao_Epi_Fabricas/commit/67b86b15ec0ecc045125957086a8295b2e67e74c). A [análise oficial de 01/12/2026](https://sonarcloud.io/api/project_analyses/search?project=ramirespaes_Gestao_Epi_Fabricas&branch=main&ps=2), vinculada a esse SHA, registrou **97,4% de cobertura geral**, **100% de cobertura de linhas da pasta `.github`**, **zero issues totais**, **3,9% de duplicação geral** e Quality Gate aprovado. Mantenho os 97,2% da E4 de 30/11 como histórico do commit anterior. Veja [Evolução do SonarCloud e do CI](Evolucao-SonarCloud-e-CI-2026).
 
-Para o estado atual, consulte [Arquitetura C4](Arquitetura-C4), [Tecnologias e PostgreSQL](Tecnologias-e-Banco-de-Dados), [Segurança e Observabilidade](Seguranca-e-Observabilidade), [Backup e Recuperação](Backup-e-Recuperacao) e [Pendências técnicas](Pendencias-Tecnicas). Os registros de 10–11/11 permanecem datados nas páginas originais.
+No SHA `67b86b15`, o [CI](https://github.com/ramirespaes/Gestao_Epi_Fabricas/actions/runs/46666083296) e o [workflow SonarCloud](https://github.com/ramirespaes/Gestao_Epi_Fabricas/actions/runs/46670561252) concluíram com sucesso. A análise atual registrou **97,6% de cobertura do código novo**, **0,0% de duplicação do código novo** e zero issues. O [workflow HML](https://github.com/ramirespaes/Gestao_Epi_Fabricas/actions/runs/46670561293) não executou o job de publicação do frontend. Anexei [capturas reais do CI e do SonarCloud](Testes-e-Cobertura), com a faixa de favoritos pessoais removida por recorte; os originais permanecem preservados.
+
+Para o estado atual, consulte [Requisitos](Requisitos), [Arquitetura C4](Arquitetura-C4), [Tecnologias e PostgreSQL](Tecnologias-e-Banco-de-Dados), [Segurança e Observabilidade](Seguranca-e-Observabilidade) e [Pendências técnicas](Pendencias-Tecnicas). Os registros de 10–11/11 permanecem datados nas páginas originais. O D-ORF-6 pertence ao [arquivo histórico de backup e recuperação](Backup-e-Recuperacao); não o apresento como frente ativa ou serviço operacional.
 
 ## Atualização documental — 30/11/2026
 
@@ -29,7 +31,7 @@ Meu objetivo é oferecer uma plataforma web para centralizar informações dos c
 - Controle de movimentações por lote associado às operações de entrega.
 - Recursos administrativos de gestão de contas e recuperação de senha.
 
-As funcionalidades acima constam na documentação do repositório. A demonstração prática em homologação e as evidências dos três fluxos de negócio serão registradas em uma página específica da Wiki.
+As funcionalidades acima constam no código e nos contratos do repositório. Os [três fluxos demonstrados em HML em 11/11](Casos-de-Uso-e-Fluxos) têm evidências próprias; uma nova demonstração da versão atualmente implantada continua pendente.
 
 ## Arquitetura e tecnologias
 
@@ -53,7 +55,7 @@ Veja [Índice de evidências](Evidencias-e-Auditoria) para os registros e as lim
 
 1. [Home](Home) — apresento a visão geral do projeto.
 2. [Requisitos](Requisitos) — descrevo requisitos funcionais e não funcionais.
-3. [Casos de Uso e Fluxos](Casos-de-Uso-e-Fluxos) — descrevo os três fluxos de negócio.
+3. [Casos de Uso e Fluxos](Casos-de-Uso-e-Fluxos) — comparo casos de uso atuais e preservo os três fluxos demonstrados em 11/11.
 4. [Arquitetura C4](Arquitetura-C4) — apresento contexto, contêineres, componentes e decisões.
 5. [Tecnologias e Banco de Dados](Tecnologias-e-Banco-de-Dados) — descrevo stack e persistência.
 6. [Testes e Cobertura](Testes-e-Cobertura) — registro testes, TDD e medições datadas.
@@ -63,13 +65,17 @@ Veja [Índice de evidências](Evidencias-e-Auditoria) para os registros e as lim
 10. [Evidências e Auditoria](Evidencias-e-Auditoria) — reúno referências e limites de comprovação.
 11. [Ciclo RED, GREEN, REFACTOR](Ciclo-RED-GREEN-REFACTOR-SafeWork) — preservo o ciclo de TDD.
 12. [Auditoria TDD](Auditoria-TDD-SafeWork-2026-11-10) — preservo a auditoria de 10/11.
-13. [TDD R1 e R2](TDD-Correcoes-R1-R2-D-ORF-6) — preservo as correções registradas.
-14. [TDD Totem PR #106 e #107](TDD-Correcao-Totem-PR106-PR107) — preservo a evolução do Totem.
-15. [Evolução do SonarCloud e do CI](Evolucao-SonarCloud-e-CI-2026) — concentro a cronologia e os indicadores de 30/11 e da PR #165.
-16. [Backup e Recuperação](Backup-e-Recuperacao) — separo implementação, testes e validação operacional do D-ORF-6.
-17. [Pendências técnicas](Pendencias-Tecnicas) — mantenho os limites de comprovação e as dívidas reais.
+13. [TDD Totem PR #106 e #107](TDD-Correcao-Totem-PR106-PR107) — preservo a evolução do Totem.
+14. [Evolução do SonarCloud e do CI](Evolucao-SonarCloud-e-CI-2026) — concentro a cronologia e os indicadores de 30/11 e da PR #165.
+15. [Pendências técnicas](Pendencias-Tecnicas) — mantenho os limites de comprovação e as dívidas reais.
+
+### Arquivo histórico do D-ORF-6
+
+Preservo [Backup e Recuperação](Backup-e-Recuperacao) e [TDD R1/R2](TDD-Correcoes-R1-R2-D-ORF-6) como documentos de uma implementação desativada. Eles não integram a navegação principal nem comprovam serviço de backup em operação.
 
 ## Evidência TDD — R1 e R2 (11/11/2026)
+
+**Registro histórico:** o episódio de TDD a seguir pertence ao D-ORF-6. Sua preservação não significa retomada da frente, ativação do executor ou homologação de backup.
 
 Corrigi cinco asserções `assert.rejects()` sem `await`. No R1, registrei RED e GREEN; no R2, demonstrei RED, GREEN e REFACTOR por meio de subtestes nomeados. Mantive logs e manifestos de integridade nos relatórios locais. A [PR #109](https://github.com/ramirespaes/Gestao_Epi_Fabricas/pull/109) foi incorporada à `main` e passou nos testes Linux e no Quality Gate da PR. A análise geral da `main` manteve ressalva de segurança, conforme [Segurança e Observabilidade](Seguranca-e-Observabilidade).
 
@@ -77,12 +83,10 @@ Corrigi cinco asserções `assert.rejects()` sem `await`. No R1, registrei RED e
 
 - [Repositório principal do SafeWork](https://github.com/ramirespaes/Gestao_Epi_Fabricas)
 
-**Situação registrada em 11/11/2026:** eu havia revisado e aprovado a documentação daquela versão para publicação na Wiki do GitHub. Consultei a Wiki publicada em 30/11 no commit `0f800f8` e preparei, então, uma atualização documental local.
+### Registro histórico da preparação de 11/11/2026
 
-
-
-
+Naquela data, eu havia revisado e aprovado a documentação da versão então examinada para publicação na Wiki. Depois consultei a Wiki publicada em 30/11 no commit `0f800f8` e preparei uma atualização documental local. Preservo esse registro como histórico, sem apresentá-lo como situação de publicação atual.
 
 ### Demonstração funcional de 11/11/2026
 
-Registrei três fluxos de negócio em homologação, com imagens selecionadas e referências à auditoria: [solicitação e entrega de EPI, gestão de colaboradores e entrada de estoque](Casos-de-Uso-e-Fluxos). A frase anterior sobre a Wiki não publicada era uma fotografia da preparação de 11/11; em 30/11, consultei a Wiki existente no commit `0f800f8`.
+Registrei três fluxos de negócio em homologação, com imagens selecionadas e referências à auditoria: [solicitação e entrega de EPI, gestão de colaboradores e entrada de estoque](Casos-de-Uso-e-Fluxos). Essas imagens comprovam as operações mostradas naquela versão e data.

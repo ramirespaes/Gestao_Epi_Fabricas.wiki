@@ -1,5 +1,7 @@
 # TDD — Correções R1 e R2 dos testes de backup (11/11/2026)
 
+> **Arquivo histórico do D-ORF-6.** Este registro documenta correções de testes realizadas em novembro de 2026. A frente não está ativa; a aprovação daqueles testes não comprova backup operacional, restauração, homologação em AWS ou produção protegida.
+
 ## Escopo
 
 Registrei dois problemas de confiabilidade nos testes automatizados do D-ORF-6, o módulo de backup e restauração do SafeWork. Ambos envolviam `assert.rejects()` sem `await`: a verificação assíncrona não era aguardada pelo teste que a iniciou. As correções ocorreram somente nos arquivos de teste; não foi necessário alterar código de produção.

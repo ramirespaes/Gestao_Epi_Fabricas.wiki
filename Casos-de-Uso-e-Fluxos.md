@@ -1,4 +1,24 @@
-# Casos de uso e três fluxos de negócio — demonstração em HML
+# Casos de uso atuais e três fluxos históricos de demonstração
+
+## Leitura atual dos fluxos
+
+As capturas abaixo são **evidências históricas de 11/11/2026**, vinculadas à empresa de demonstração e aos pedidos indicados. Comparei sua sequência com a `main` `67b86b15` e o [contrato atual de estoque e solicitações](https://github.com/ramirespaes/Gestao_Epi_Fabricas/blob/main/docs/sistema/estoque-e-solicitacoes.md). A solicitação pode ser criada sem estoque, não reserva lote e permanece pendente até decisão da SST. A SST decide por item, inclusive aprovação parcial ou reprovação, sob permissão efetiva e proibição de autodecisão. A entrega é ato separado, exige `REALIZAR_ENTREGA`, confirmação e lote utilizável; pode atender parte da quantidade aprovada, e a situação final é derivada das entregas registradas. O Portal e o Totem possuem caminhos próprios de entrada; as imagens deste caso não demonstram todos eles.
+
+O caso de estoque abaixo mostra a entrada que tornou um item elegível para entrega naquela data. A disponibilidade é recalculada a partir dos lotes e da fila; não é uma reserva persistida nem prova de saldo atual. CA ausente ou vencido exclui o lote do saldo utilizável. A gestão do colaborador preserva histórico, mas o vínculo inicial de GHE da captura não comprova integração com PGR.
+
+## Casos de uso disponíveis no código da `main`
+
+| Ator e entrada | Operação implementada | Limite da evidência |
+|---|---|---|
+| Trabalhador autorizado no Portal | Consulta o catálogo permitido e cria solicitação; o pedido entra no fluxo de decisão da SST. | A seleção por GHE não demonstra integração com PGR nem reserva de lote. |
+| Trabalhador no Totem | Usa atendimento ativado por token, identificação e catálogo filtrado pelo GHE atual para registrar pedido pendente. | O Totem não aprova, separa ou entrega EPI; as capturas abaixo não demonstram sua jornada completa na HML atual. |
+| SST com permissão efetiva | Aprova, reprova ou ajusta itens de uma solicitação; não decide pedido próprio. | Aprovação não exige estoque disponível e não constitui entrega. |
+| Responsável autorizado por estoque e entrega | Registra entradas por lote e entregas por solicitação ou diretas, com confirmação de recebimento e ficha. | A entrega por solicitação pode ser parcial; o CA é controlado pelas regras locais, sem consulta automática comprovada ao cadastro oficial. |
+| Gestor e auditor com permissão efetiva | Consultam dashboard, histórico e relatórios; há CSV e exportações específicas em PDF/XLSX, além do pacote de fiscalização em ZIP no código. | Formatos e permissões variam por relatório. O pacote ZIP exige configuração e migration que não confirmei em banco persistente. |
+
+Esta matriz descreve a implementação examinada, não uma nova homologação. As [rotas](https://github.com/ramirespaes/Gestao_Epi_Fabricas/tree/main/backend/src/routes), os [módulos do Totem](https://github.com/ramirespaes/Gestao_Epi_Fabricas/tree/main/frontend/totem) e o [contrato de estoque e solicitações](https://github.com/ramirespaes/Gestao_Epi_Fabricas/blob/main/docs/sistema/estoque-e-solicitacoes.md) permitem conferir o alcance de cada caso. Os fluxos abaixo preservam as operações e imagens efetivamente registradas em 11/11.
+
+No fluxo por solicitação, o pedido começa pendente, a SST decide seus itens e a disponibilidade é calculada a partir dos lotes utilizáveis. A entrega posterior registra a confirmação, a baixa e a ficha; pode ser parcial. A entrega direta segue regras próprias e não depende de pedido prévio. O aviso automático de disponibilidade exige processamento por agendador externo configurado, cuja operação atual não foi verificada nesta revisão.
 
 **Data da demonstração:** 11/11/2026. **Ambiente:** SafeWork HML, empresa de demonstração. **Natureza da prova:** capturas de interface e trilha de auditoria. Não executei testes de backend adicionais nesta rodada documental.
 
@@ -6,7 +26,7 @@ Neste documento apresento três processos de negócio distintos e identifico as 
 
 ## Fluxo 1 — Solicitação, aprovação e entrega de EPI
 
-**Atores:** solicitante autorizado, Segurança do Trabalho e responsável pela entrega. **Pré-condições:** colaborador ativo, material cadastrado e permissões operacionais aplicáveis.
+**Atores:** solicitante autorizado, Segurança do Trabalho e responsável pela entrega, cada qual sujeito à permissão efetiva. **Pré-condições:** colaborador ativo, material cadastrado e regras operacionais aplicáveis; estoque disponível não é pré-condição para criar ou aprovar o pedido.
 
 1. Registrei o **Pedido nº 8** em 11/11/2026 às 15h58, para 1 par de sapato de segurança tamanho 35. O sistema apresentou situação **Pendente**.
 2. Analisei e aprovei o pedido pela SST às 16h01. A solicitação passou à área de entregas, mas permaneceu **Aguardando estoque**.
@@ -84,8 +104,8 @@ Neste documento apresento três processos de negócio distintos e identifico as 
 
 **Resultado observado:** entrada e atualização de saldo comprovadas; integração com pedido comprovada visualmente. **Limite:** falta neste conjunto um print independente do saldo final do lote **após** a entrega do Pedido nº 8; não declaro a reconciliação posterior de 10 para 9 como verificada.
 
-## Critérios de conclusão e publicação
+## Limites das capturas históricas
 
-Os três fluxos possuem entradas, operações persistidas e resultados consultáveis demonstrados em homologação. Para publicar na Wiki, farei uma última inspeção visual de privacidade das imagens completas, conferirei vínculos e referências das imagens e preservarei uma cópia de referência dos arquivos originais. Publicação e operações Git dependem de autorização específica.
+Os três fluxos têm entradas, operações e resultados consultáveis demonstrados na HML de 11/11. As capturas não comprovam a versão atualmente implantada, a jornada do Totem, a assinatura digital ICP, a integração com PGR nem a reconciliação do lote após a entrega. Esta revisão conserva as imagens históricas e não substitui a inspeção de privacidade nem uma nova demonstração funcional.
 
 [Voltar ao índice](Home) · [Evidências e auditoria](Evidencias-e-Auditoria)

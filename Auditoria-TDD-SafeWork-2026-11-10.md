@@ -1,5 +1,7 @@
 # SafeWork — Auditoria acadêmica de TDD
 
+> **Registro histórico de 10–11/11/2026.** As referências ao D-ORF-6 documentam testes daquele período. Não representam uma frente ativa nem validação operacional de backup e restauração.
+
 **Data da análise:** 10/11/2026  
 **Projeto:** Gestão de EPIs SafeWork  
 **Repositório:** https://github.com/ramirespaes/Gestao_Epi_Fabricas  
