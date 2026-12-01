@@ -1,5 +1,15 @@
 # Segurança e observabilidade
 
+## Referência documental em 01/12/2026
+
+Mantenho autenticação por sessão opaca e Argon2id, MFA TOTP no Painel Privado, RBAC por ação no servidor e isolamento multiempresa nas operações e vínculos de dados. Uso auditoria para operações sensíveis e preservo controles de cookies, validação de entrada e proteção de dados pessoais conforme o [contrato de segurança](https://github.com/ramirespaes/Gestao_Epi_Fabricas/blob/main/docs/sistema/seguranca.md). A análise E4 do commit `69b73171` registrou **zero issues no SonarCloud**; isso descreve o escopo do scanner naquela análise, não uma garantia de ausência de vulnerabilidades operacionais. A [PR #165](https://github.com/ramirespaes/Gestao_Epi_Fabricas/pull/165) alterou a instrumentação de testes dos scripts `.github`, sem ampliar permissões nem modificar controles de produção segundo a descrição da PR.
+
+Para a HML, a imagem OBS-01 abaixo documenta CPU, memória, disco e `up = 1` no intervalo capturado em 11/11. Não a uso para afirmar configuração de alertas, logs ou estado atual da infraestrutura. Veja [Pendências técnicas](Pendencias-Tecnicas).
+
+## Atualização de segurança da análise — 30/11/2026
+
+Na `main` `69b73171`, confirmei na E4 Quality Gate **OK em seis condições**, zero issues, bugs, vulnerabilidades, code smells e Security Hotspots. O resultado anterior de cinco condições, sem cobertura, e o de 11/11 abaixo permanecem como histórico datado. Protejo a `main` com RS-1 sem bypass dos checks e RS-2 com revisão, code owner e bypass limitado ao meu usuário por PR; `CODEOWNERS` cobre os caminhos sensíveis. Na análise por `workflow_run`, A1 recusa links simbólicos no commit analisado e A2 recusa PR cujo head esteja atrás da `main`; confirmei o scanner com cobertura no [run 46536743146](https://github.com/ramirespaes/Gestao_Epi_Fabricas/actions/runs/46536743146). Identifiquei U+FFFD como origem do aviso de encoding, sem corrigir o aviso, e não confirmei a origem do erro de Protobuf. Consolido fontes e limites em [Evolução do SonarCloud e do CI](Evolucao-SonarCloud-e-CI-2026).
+
 ## Segurança implementada e documentada
 
 Desenvolvi controles de autenticação e autorização para separar o uso do Portal do Cliente e do Painel Privado. A documentação da `main` registra RBAC, proteção dos fluxos de senha, MFA TOTP do Painel e registros de auditoria ligados a operações sensíveis.
@@ -47,7 +57,7 @@ Verifiquei, por captura do painel **SafeWork HML — Monitoramento AWS**, que o 
 
 Não publicarei tokens, senhas, chaves AWS, identificadores pessoais de colaboradores nem logs com dados sensíveis. Vou usar contas fictícias e capturas sanitizadas para o trabalho acadêmico.
 
-## Pendências
+## Pendências registradas em 11/11/2026
 
 - Verificação independente das configurações de alertas e logs, caso sejam necessárias ao escopo acadêmico; a prova de métricas HML está anexada como OBS-01.
 - Identificação dos apontamentos que causam o Quality Gate C na `main` e conferência individual das cinco ocorrências S8780.

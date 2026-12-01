@@ -1,5 +1,11 @@
 # Tecnologias e banco de dados
 
+## Estado documental em 01/12/2026
+
+Mantenho Node.js 22, Express 5, frontend em HTML/CSS/JavaScript e PostgreSQL 16. Uso migrations SQL versionadas em [`backend/migrations/`](https://github.com/ramirespaes/Gestao_Epi_Fabricas/tree/main/backend/migrations), com checksums no CI. Para testar integração e migrations, utilizo PostgreSQL real em instância efêmera no GitHub Actions, schema temporário exclusivo e `search_path` restrito; o teste não aplica migrations no schema `public` de um banco persistente. As migrations históricas permanecem imutáveis. A existência de uma migration no Git demonstra versionamento, mas não sua aplicação em homologação ou produção.
+
+No modelo multiempresa, associo as operações ao contexto da empresa e preservo vínculos e restrições que impedem cruzamento de dados entre empresas. A autorização por papéis e ações é avaliada no servidor. O contrato técnico de [testes, PostgreSQL e migrations](https://github.com/ramirespaes/Gestao_Epi_Fabricas/blob/main/docs/sistema/testes-e-postgresql.md) e o de [segurança](https://github.com/ramirespaes/Gestao_Epi_Fabricas/blob/main/docs/sistema/seguranca.md) detalham as garantias e os limites.
+
 ## Tecnologias verificadas
 
 | Camada | Tecnologia | Evidência |

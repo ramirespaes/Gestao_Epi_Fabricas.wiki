@@ -1,6 +1,14 @@
 # Testes, TDD e cobertura
 
-## Validação mais recente — `main`, 11/11/2026
+## Complemento após a PR #165 — 01/12/2026
+
+Corrigi a instrumentação dos subprocessos dos testes de seis scripts `.github` na [PR #165](https://github.com/ramirespaes/Gestao_Epi_Fabricas/pull/165), integrada à `main` no commit [`67b86b15`](https://github.com/ramirespaes/Gestao_Epi_Fabricas/commit/67b86b15ec0ecc045125957086a8295b2e67e74c). Registrei **107 testes locais aprovados** e **100% de cobertura focal local (703/703 linhas)**. Na descrição da PR, a validação oficial permanecia pendente; posteriormente, o responsável confirmou no painel SonarCloud **100% de cobertura da pasta `.github`**. Distingo essa confirmação da cobertura geral de 97,2% da E4, medida no commit anterior. Os históricos de TDD desta página descrevem episódios demonstrados, sem atribuir retrospectivamente o método a todo o projeto.
+
+## Atualização do CI — 30/11/2026
+
+Na `main` `69b73171`, confirmei no [CI 46514668589, tentativa 2](https://github.com/ramirespaes/Gestao_Epi_Fabricas/actions/runs/46514668589) zero falhas nas quatro suítes e a publicação dos quatro artefatos `cobertura-*`. A suíte unitária do backend manteve o gate de 75% de linhas; o frontend publicou LCOV sem gate próprio. Cada artefato contém TAP, LCOV e `SHA256SUMS`; a normalização para o SonarCloud conserva apenas linhas e une backend unitário e integração por arquivo e linha. Na E4, confirmei cobertura SonarCloud geral **97,2%**, backend **98,3%**, frontend **94,9%** e código novo **96,0%**, com Quality Gate OK em seis condições. Registro totais, pulados, TODO, fontes e limites em [Evolução do SonarCloud e do CI](Evolucao-SonarCloud-e-CI-2026); mantenho abaixo as medições datadas de 10–11/11 com seus escopos próprios.
+
+## Validação histórica — `main`, 11/11/2026
 
 Conferi a execução [CI #43054244942](https://github.com/ramirespaes/Gestao_Epi_Fabricas/actions/runs/43054244942), commit [`e22e30f7702ced926c50b60ca3f65a20c4275e51`](https://github.com/ramirespaes/Gestao_Epi_Fabricas/commit/e22e30f7702ced926c50b60ca3f65a20c4275e51), com os seguintes resultados extraídos do log do GitHub Actions:
 

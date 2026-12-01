@@ -1,5 +1,11 @@
 # Arquitetura do SafeWork — visão C4
 
+## Estado documental em 01/12/2026
+
+Na `main` após a [PR #165](https://github.com/ramirespaes/Gestao_Epi_Fabricas/pull/165), mantenho três interfaces: **Portal do Cliente**, **Painel Privado** e **Totem**, este último com fluxo próprio de atendimento e prévia controlada. Elas consomem a API Node.js 22/Express 5; no servidor, separei controladores HTTP, serviços de negócio e repositórios SQL. PostgreSQL 16 persiste os dados. As regras de autorização e o isolamento por empresa são aplicados no backend. Em homologação, Nginx serve as interfaces e encaminha chamadas da API. O diagrama histórico abaixo representa Portal e Painel; acrescento o Totem a esta descrição sem inferir que todas as três interfaces tenham o mesmo caminho de publicação.
+
+Os fluxos cobrem colaboradores e GHE, catálogo e estoque de EPIs por lote, solicitações, decisão da Segurança do Trabalho, entregas, ficha de recebimento, relatórios e auditoria. Para o desenho técnico versionado, consulte [o contrato de arquitetura](https://github.com/ramirespaes/Gestao_Epi_Fabricas/blob/main/docs/sistema/arquitetura.md) e [os casos de uso desta Wiki](Casos-de-Uso-e-Fluxos). A descrição do código não equivale à comprovação de cada fluxo na versão atualmente implantada.
+
 ## Organização
 
 Organizei o SafeWork com interfaces web, API Node.js/Express e persistência PostgreSQL. As regras de negócio e as autorizações ficam no backend. Os diagramas abaixo mostram a arquitetura em níveis progressivos. Os nomes dos componentes são descritivos; a correspondência com todos os diretórios e módulos da `main` ainda precisa de revisão final.

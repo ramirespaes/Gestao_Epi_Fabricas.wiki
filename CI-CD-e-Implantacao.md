@@ -1,10 +1,18 @@
 # Integração contínua, entrega contínua e implantação
 
+## Referência após a PR #165 — 01/12/2026
+
+Integrei à `main` pela [PR #165](https://github.com/ramirespaes/Gestao_Epi_Fabricas/pull/165) a correção de coleta da cobertura dos scripts `.github` em subprocessos. Na PR, os **107 testes locais** e as **703/703 linhas focais** passaram; o responsável confirmou posteriormente **100% da pasta `.github` no painel SonarCloud**. O CI publica os quatro LCOV e o workflow separado importa a cobertura automaticamente, sujeito às guardas de integridade descritas em [Evolução do SonarCloud e do CI](Evolucao-SonarCloud-e-CI-2026). Não atribuo à PR #165 uma implantação em AWS ou uma nova medição geral de cobertura.
+
+## Atualização do CI — 30/11/2026
+
+Na `main` `69b73171`, confirmei o [CI 46514668589, tentativa 2](https://github.com/ramirespaes/Gestao_Epi_Fabricas/actions/runs/46514668589) aprovado em dois jobs. Executo backend unitário com gate de 75% de linhas, checksums de migrations, frontend e scripts HML no primeiro; integração serializada em PostgreSQL 16 efêmero no segundo. Publico quatro artefatos LCOV com TAP e `SHA256SUMS`, conferidos antes do upload. Separei a análise SonarCloud por `workflow_run` com controles A1/A2: o run 46517904129 ficou `skipped` antes da E4; na E4, confirmei o [run 46536743146](https://github.com/ramirespaes/Gestao_Epi_Fabricas/actions/runs/46536743146) com sucesso e Quality Gate OK em seis condições. Na reexecução do CI, o [Deploy HML 46536743187](https://github.com/ramirespaes/Gestao_Epi_Fabricas/actions/runs/46536743187) recusou `PUBLICACAO_DUPLICADA` antes dos jobs de publicação; não publiquei nada na AWS. Detalho resultados e limites em [Evolução do SonarCloud e do CI](Evolucao-SonarCloud-e-CI-2026) e preservo abaixo o registro de implantação de 11/11.
+
 ## Estrutura e ambientes
 
 Mantenho o código do SafeWork no GitHub. O processo de integração contínua executa testes automatizados e verificações de integridade no GitHub Actions. A homologação utiliza AWS Lightsail, Linux, Nginx e PostgreSQL 16. A publicação é controlada por workflow e mecanismos de validação, sem considerar o simples acesso SSH como processo de deploy.
 
-## CI — execução comprovada
+## CI — execução histórica comprovada em 11/11/2026
 
 Em 11/11/2026, a [PR #109](https://github.com/ramirespaes/Gestao_Epi_Fabricas/pull/109) foi integrada no merge commit [`e22e30f7702ced926c50b60ca3f65a20c4275e51`](https://github.com/ramirespaes/Gestao_Epi_Fabricas/commit/e22e30f7702ced926c50b60ca3f65a20c4275e51). Conferi as execuções:
 

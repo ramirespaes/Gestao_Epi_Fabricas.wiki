@@ -1,5 +1,13 @@
 # Evidências e auditoria acadêmica — 11/11/2026
 
+## Complemento da PR #165 — 01/12/2026
+
+Conferi a integração da [PR #165](https://github.com/ramirespaes/Gestao_Epi_Fabricas/pull/165) à `main` no commit [`67b86b15`](https://github.com/ramirespaes/Gestao_Epi_Fabricas/commit/67b86b15ec0ecc045125957086a8295b2e67e74c). A descrição da PR registra **107 testes locais aprovados** e **703/703 linhas (100%) de cobertura focal local** em seis scripts da pasta `.github`; naquele registro, o resultado oficial ainda estava pendente. Posteriormente, o responsável confirmou no [painel SonarCloud da `main`](https://sonarcloud.io/dashboard?id=ramirespaes_Gestao_Epi_Fabricas&branch=main) **100% de cobertura da pasta `.github`**. A confirmação é posterior à PR e tem escopo da pasta; não a uso como medição geral do novo commit. Para a análise oficial E4, mantenho o commit, o identificador de análise e os percentuais já discriminados na [cronologia de qualidade](Evolucao-SonarCloud-e-CI-2026).
+
+## Complemento datado — 30/11/2026
+
+Preservo nesta página as evidências da versão de 11/11. Para a `main` `69b73171`, conferi o [CI 46514668589, tentativa 2](https://github.com/ramirespaes/Gestao_Epi_Fabricas/actions/runs/46514668589), seus quatro artefatos LCOV e a análise automática anterior `bfc6b26f-c770-4ab9-a609-2c63e85ee0fa`, com Quality Gate OK em cinco condições sem cobertura. Na E4, consultei o [workflow SonarCloud 46536743146](https://github.com/ramirespaes/Gestao_Epi_Fabricas/actions/runs/46536743146), a análise `fdd43f1d-e07d-4969-b283-772bcca0a680`, os JSON de aceite, logs e manifestos SHA-256 preservados em `SONAR-COBERTURA-E4-ATIVACAO-20261130T230405Z`. Confirmei cobertura geral 97,2%, código novo 96,0%, Quality Gate OK em seis condições e zero issues. Também conferi a recusa `PUBLICACAO_DUPLICADA` do [Deploy HML 46536743187](https://github.com/ramirespaes/Gestao_Epi_Fabricas/actions/runs/46536743187), sem publicação na AWS. Centralizei a cronologia, os indicadores e as limitações na [página de evolução](Evolucao-SonarCloud-e-CI-2026).
+
 ## Referência da versão
 
 Tomei como referência o commit [`e22e30f7702ced926c50b60ca3f65a20c4275e51`](https://github.com/ramirespaes/Gestao_Epi_Fabricas/commit/e22e30f7702ced926c50b60ca3f65a20c4275e51) da branch `main`, correspondente ao merge da [PR #109](https://github.com/ramirespaes/Gestao_Epi_Fabricas/pull/109). Os resultados abaixo foram consultados diretamente no GitHub, exceto quando a fonte indicada é um relatório local ou o arquivo de cobertura fornecido.
@@ -44,7 +52,7 @@ O [CD HML #43057796912](https://github.com/ramirespaes/Gestao_Epi_Fabricas/actio
 
 Anexei a evidência [OBS-01 — Grafana HML](imagens/OBS-01-grafana-hml-metricas.png), com gráficos de CPU, RAM, disco e `up = 1` nas últimas seis horas exibidas. Essa captura comprova métricas visíveis na HML, mas não alertas ou coleta de logs. Registrei uma sequência de capturas selecionadas para demonstrar **três fluxos de negócio distintos** em homologação, com a ressalva de que a revisão final de privacidade das imagens completas continua pendente. As páginas da Wiki apresentam roteiro de demonstração e especificação dos fluxos, sem substituir a validação funcional. A documentação C4 e as instruções de deploy precisam ser confrontadas com a versão efetivamente apresentada antes da entrega acadêmica final.
 
-Preparei as páginas Markdown e as evidências para publicação na Wiki. A disponibilização pública depende da execução e confirmação do envio ao GitHub.
+Em 11/11, preparei páginas Markdown e evidências para publicação na Wiki. Esta frase registra aquela etapa histórica; a versão final posterior da Wiki possui revisão própria.
 
 
 ---
